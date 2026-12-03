@@ -18,10 +18,12 @@ ORE Mint manages the mint authority of the ORE token and secures emissions rules
 
 ## Tests
 
-To run the test suite, use the Solana toolchain: 
+The integration tests execute the compiled program together with the SPL Token program. They cover initialization, the treasury signer, the 2 ORE mint cap, the 3,000,000 ORE supply cap, the 150-slot gap, and rejected substitutions of the mint, destination, token program, and authority.
+
+From the repository root:
 
 ```
-cargo test-sbf
+cargo test-sbf -p ore-mint-program
 ```
 
 For line coverage, use llvm-cov:
