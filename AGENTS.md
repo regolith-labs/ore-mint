@@ -1,6 +1,6 @@
 # ore-mint (on-chain program)
 
-Read before changing anything here. Full map: `repo-map.md` in the playbook skill. Process: the `playbook` skill.
+Read before changing anything here. The launcher follows the ORE engineering playbook; this file is the repo-local copy of the rules that matter here.
 
 ## What this repo is, and is not
 Holds mint authority for the ORE token and enforces emission rules: 11 decimals, `MAX_MINT_AMOUNT` 2 ORE, `MIN_SLOTS_BETWEEN_MINT` 150, `MAX_SUPPLY` 3,000,000 ORE. Instructions: Init, MintORE. Only the mining treasury may request a mint.
@@ -17,14 +17,15 @@ Holds mint authority for the ORE token and enforces emission rules: 11 decimals,
 | Sibling programs (staking, stORE, mint, liquidity) | `ore-stake`, `ore-lst`, `ore-liq` |
 
 ## Local build and test
-- rustc 1.83.0. `cargo build-sbf --manifest-path program/Cargo.toml`.
+- rustc 1.83.0 (pinned by `rust-toolchain.toml`). `cargo build --locked --workspace` builds the api, program and cli on the host. Use it to check compilation.
+- `cargo test --locked --workspace` runs and passes, but there are 0 tests.
 - There is no `localnet.sh` in this repo.
-- The README mentions `cargo test-sbf`, but there is no `tests/` directory. Say what you actually ran.
+- The README mentions `cargo test-sbf`, but there is no `tests/` directory. Say what you actually ran. Building the SBF binary needs `cargo build-sbf`, which needs the Solana toolchain.
 
 ## Risk tier
-**High.** On-chain program: funds, rewards or minting. Changes only for a real issue, and any change to instructions, account layouts, constants or math goes to Nick as a spec before code. Nick upgrades the program; you never do. This program mints the token: highest caution among the High tier.
+**High.** On-chain program: funds, rewards or minting. Changes only for a real issue, and any change to instructions, account layouts, constants or math goes to Nick as a spec before code. Nick upgrades the program; you never do.
 Reviewer runs the full panel (`/deslop`, `/thermo-nuclear-code-quality-review`, `/no-comments`, `/blast-radius`, `/interrogate`). Keep the code readable: Nick reads it.
-- A new `ore-mint-api` version is published by Nick only. `ore-api` and `x100-app` pin to it afterwards.
+- A new `ore-mint-api` version is published by Nick only. Every consumer listed above pins to it afterwards.
 - Workspace `repository` metadata points at `regolith-labs/ore`. `documentation` points at `https://docs.rs/ore-api/latest/ore_api/`. Leave both unless asked.
 
 ## Process for every change
