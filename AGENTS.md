@@ -18,7 +18,7 @@ Holds mint authority for the ORE token and enforces emission rules: 11 decimals,
 
 ## Local build and test
 - rustc 1.83.0 (pinned by `rust-toolchain.toml`). `cargo build --locked --workspace` builds the api, program and cli on the host. Use it to check compilation.
-- `cargo test --locked --workspace` runs and passes, but there are 0 tests.
+- `cargo test --locked --workspace` passes. The only test is the `test_id` that `declare_id!` generates; there are no written tests.
 - There is no `localnet.sh` in this repo.
 - The README mentions `cargo test-sbf`, but there is no `tests/` directory. Say what you actually ran. Building the SBF binary needs `cargo build-sbf`, which needs the Solana toolchain.
 
