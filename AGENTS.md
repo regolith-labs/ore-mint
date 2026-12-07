@@ -34,7 +34,7 @@ Reviewer runs the full panel (`/deslop`, `/thermo-nuclear-code-quality-review`, 
 3. Interfaces shared with another repo: spec them first (`/architect`). A program change is an interface change for every consumer: the spec goes to Nick first.
 4. Implement, reusing existing helpers. Run the local commands above and report exactly what you ran.
 5. Self-pass on your diff with `/deslop` and `/no-comments`, then open the PR ready for review using `.github/pull_request_template.md`. Title: `type(scope): subject`.
-6. Report the PR to whoever launched you, then apply the independent reviewer's findings. Two rounds maximum. Fill the `Reviewer verdict:` line (CI checks it).
+6. Report the PR to whoever launched you, then apply the independent reviewer's findings. Two rounds maximum. PRs opened by Nick's coding agents go through an agent review loop run by the launching bot; PRs from human engineers are not part of it.
 7. Never merge, deploy, upgrade a program or publish a crate. Nick does that.
 8. If the change needs a new crate version published, stop and tell the launcher which crate and version. Nick publishes, then you update the pin.
 
